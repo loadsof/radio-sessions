@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>On-Air Track Notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="back" href="./">&larr; All shows</a>
+    <h1 id="showTitle">On-Air Track Notes</h1>
+    <span class="count" id="count"></span>
+    <div class="controls">
+      <button id="compactBtn" title="Open or close the facts on every track">Compact all</button>
+      <button id="hideBtn" title="Hide tracks already played">Hide played</button>
+      <button id="nextBtn" title="Scroll to the next unplayed track">Jump to next</button>
+      <button id="resetBtn" class="danger">Reset</button>
+    </div>
+  </div>
+  <div class="bar"><div id="bar"></div></div>
+</header>
+<main id="list"><p class="msg">Loading show...</p></main>
+<script src="show.js"></script>
+</body>
+</html>
