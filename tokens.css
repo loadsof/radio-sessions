@@ -1,0 +1,86 @@
+/*
+  On-Air Track Notes design tokens
+  Inspired by Play's OpenResearch identity: a research paper trail of paper,
+  ink and sticky notes. Muted and vibrant hues sit on paper; black brings rigour.
+  Palette sampled from the case study. Typefaces are open substitutes for
+  National 2 (Archivo), Atlas Grotesk (Inter) and Atlas Typewriter (IBM Plex Mono).
+*/
+:root{
+  /* Core */
+  --paper:#F3F0ED;
+  --paper-2:#E9E4DE;      /* card shadow plane, rules */
+  --white:#FFFFFF;
+  --ink:#141515;
+  --ink-2:#4A4A47;        /* secondary text on paper */
+  --ink-3:#77756F;        /* tertiary text, meta */
+
+  /* Sticky-note and ink accents */
+  --coral:#F2A493;
+  --redwood:#B4766D;
+  --ochre:#D7CA70;
+  --honeydew:#D7E295;
+  --evergreen:#5E966C;
+  --sky:#A5C7F3;
+  --ocean:#6D78CE;
+  --lavender:#F6C9F8;
+  --orchid:#A871A5;
+
+  /* Roles */
+  --bg:var(--paper);
+  --surface:var(--white);
+  --surface-ink:var(--ink);
+  --text:var(--ink);
+  --text-2:var(--ink-2);
+  --text-3:var(--ink-3);
+  --rule:#D9D3CB;
+  --focus:var(--ocean);
+  --played:var(--evergreen);
+  --next:var(--ochre);
+  --highlight:var(--honeydew);
+  --tag-local:var(--sky);
+  --tag-new:var(--coral);
+  --set-1:var(--coral);
+  --set-2:var(--sky);
+  --set-3:var(--lavender);
+  --set-4:var(--honeydew);
+  --set-5:var(--ochre);
+
+  /* Type */
+  --font-display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body:"Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --fs-display:clamp(40px, 7vw, 72px);
+  --fs-h1:clamp(24px, 3.4vw, 32px);
+  --fs-title:22px;
+  --fs-body:17px;
+  --fs-small:14px;
+  --fs-label:12px;
+  --lh-tight:1.05;
+  --lh-body:1.5;
+
+  /* Space, shape, depth */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:72px;
+  --radius:6px;
+  --radius-lg:14px;
+  --shadow:0 1px 0 var(--paper-2), 0 6px 18px -10px rgba(20,21,21,.28);
+  --shadow-lift:0 2px 0 var(--paper-2), 0 14px 28px -14px rgba(20,21,21,.38);
+  --tilt-a:-1.5deg;
+  --tilt-b:1.2deg;
+}
+
+/* Night studio: same paper trail, lights down */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141515;
+    --surface:#1F201F;
+    --surface-ink:#F3F0ED;
+    --text:#F3F0ED;
+    --text-2:#C9C4BC;
+    --text-3:#9C978F;
+    --rule:#33342F;
+    --paper-2:#0B0B0B;
+    --shadow:0 1px 0 #0B0B0B, 0 6px 18px -10px rgba(0,0,0,.6);
+    --shadow-lift:0 2px 0 #0B0B0B, 0 14px 28px -14px rgba(0,0,0,.7);
+    --focus:var(--sky);
+  }
+}

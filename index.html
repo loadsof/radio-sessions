@@ -5,16 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Radio Show Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="top"><h1>Radio Show Archive</h1></div>
+<header class="bar-top">
+  <div class="row">
+    <a class="brand" href="./"><span id="mark"></span><b>On-Air Track Notes</b></a>
+  </div>
 </header>
 <main>
-  <p class="intro">Track notes for every show. Open one to tick tracks off as you play them.</p>
+  <section class="hero">
+    <div>
+      <span class="label">Radio show archive</span>
+      <h1 class="display">What are we spinning tonight?</h1>
+      <p>Research notes for every show. Open one on air to tick tracks off as they play.</p>
+    </div>
+    <div id="collage"></div>
+  </section>
+
+  <div class="shows-head"><h2>Shows</h2><span class="label" id="showCount"></span></div>
   <div id="shows"><p class="msg">Loading shows...</p></div>
+
+  <p class="foot"><a href="styleguide.html">Style guide</a></p>
 </main>
+<script src="brand.js"></script>
 <script src="index.js"></script>
 </body>
 </html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Style Guide | On-Air Track Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<style>
+  .sg h2.sec{font:800 30px/1.1 var(--font-display);font-stretch:88%;letter-spacing:-.015em;margin:var(--s-8) 0 var(--s-2);border-top:1.5px solid var(--text);padding-top:var(--s-4)}
+  .sg .lede{color:var(--text-2);max-width:62ch;margin:0 0 var(--s-5)}
+  .sg ul.rules{padding-left:20px;max-width:70ch}
+  .sg ul.rules li{margin:6px 0}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .sw{background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .sw i{display:block;height:84px}
+  .sw div{padding:10px 12px}
+  .sw b{display:block;font:700 15px/1.2 var(--font-display)}
+  .sw span{display:block;font:500 12px/1.5 var(--font-mono);color:var(--text-3)}
+  .type-row{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;align-items:start}
+  .panel{background:var(--surface);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .panel .label{display:block;margin-bottom:10px}
+  .row-flex{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  @media (max-width:600px){.type-row{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body class="sg">
+<header class="bar-top">
+  <div class="row">
+    <a class="brand" href="./"><span id="mark"></span><b>On-Air Track Notes</b></a>
+    <a class="back" href="./" style="margin-left:auto">&larr; Archive</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <span class="label">Design system v1</span>
+      <h1 class="display">How should the notes look on air?</h1>
+      <p>A paper trail of research: paper, ink, sticky notes and torn scraps. Inspired by Play's identity for OpenResearch, rebuilt as original artwork for a radio studio.</p>
+    </div>
+    <div id="collage"></div>
+  </section>
+
+  <h2 class="sec">Principles</h2>
+  <ul class="rules">
+    <li><b>Paper first.</b> Content sits on paper sheets; colour arrives as sticky notes, highlighter and torn scraps, never as big gradients.</li>
+    <li><b>Black for rigour.</b> Ink text, ink outlines and ink buttons carry the structure. Pastels are for meaning, not decoration.</li>
+    <li><b>Question-led headlines.</b> Big headings ask a question; everything under them is scannable detail.</li>
+    <li><b>Analog imagery.</b> Duotone halftone, torn edges, slight tilts (about 1 to 2 degrees) and pins. Drawn in SVG, no stock photos.</li>
+    <li><b>Readable at a glance.</b> On air, the opening line is highlighted and state (next, played) is obvious from across the desk.</li>
+  </ul>
+
+  <h2 class="sec">Colour</h2>
+  <p class="lede">Sampled from the case study palette. Pastels always take ink text. In the night theme the paper turns to ink, and the sticky notes stay pastel.</p>
+  <div class="swatches">
+    <div class="sw"><i style="background:#F3F0ED;border-bottom:1px solid var(--rule)"></i><div><b>Paper</b><span>#F3F0ED</span><span>Page ground</span></div></div>
+    <div class="sw"><i style="background:#141515"></i><div><b>Ink</b><span>#141515</span><span>Text, outlines, buttons</span></div></div>
+    <div class="sw"><i style="background:#F2A493"></i><div><b>Coral</b><span>#F2A493</span><span>Set 1, New tag, Latest</span></div></div>
+    <div class="sw"><i style="background:#B4766D"></i><div><b>Redwood</b><span>#B4766D</span><span>Pins, illustration</span></div></div>
+    <div class="sw"><i style="background:#D7CA70"></i><div><b>Ochre</b><span>#D7CA70</span><span>Up next note</span></div></div>
+    <div class="sw"><i style="background:#D7E295"></i><div><b>Honeydew</b><span>#D7E295</span><span>Highlighter, played stamp</span></div></div>
+    <div class="sw"><i style="background:#5E966C"></i><div><b>Evergreen</b><span>#5E966C</span><span>Progress, played</span></div></div>
+    <div class="sw"><i style="background:#A5C7F3"></i><div><b>Sky</b><span>#A5C7F3</span><span>Set 2, Aussie tag</span></div></div>
+    <div class="sw"><i style="background:#6D78CE"></i><div><b>Ocean</b><span>#6D78CE</span><span>Halftone, focus, segues</span></div></div>
+    <div class="sw"><i style="background:#F6C9F8"></i><div><b>Lavender</b><span>#F6C9F8</span><span>Set 3</span></div></div>
+    <div class="sw"><i style="background:#A871A5"></i><div><b>Orchid</b><span>#A871A5</span><span>Illustration</span></div></div>
+  </div>
+
+  <h2 class="sec">Type</h2>
+  <p class="lede">Open substitutes for the licensed originals: Archivo (for National 2), Inter (for Atlas Grotesk), IBM Plex Mono (for Atlas Typewriter).</p>
+  <div class="type-row"><span class="label">Display / Archivo 800</span><span class="display" style="font-size:48px">Bigger questions</span></div>
+  <div class="type-row"><span class="label">Heading / Archivo 800</span><span class="show-title" style="flex-basis:auto">Thursday night show</span></div>
+  <div class="type-row"><span class="label">Track title / Archivo 700</span><span class="title">Dragonball Durag</span></div>
+  <div class="type-row"><span class="label">Opening line / Inter 600</span><span><span class="hook">Thundercat's ode to anime and headwear.</span></span></div>
+  <div class="type-row"><span class="label">Body / Inter 400</span><span>Co-produced with Flying Lotus. The album wrestles with grief.</span></div>
+  <div class="type-row"><span class="label">Label / Plex Mono 500</span><span class="label" style="font-size:13px">It Is What It Is (2020)</span></div>
+
+  <h2 class="sec">Imagery</h2>
+  <div class="demo-grid">
+    <div class="panel"><span class="label">Brand mark</span><div style="width:72px" id="mark2"></div></div>
+    <div class="panel"><span class="label">Torn paper edge</span><div class="torn" style="--pad:14px;background:var(--coral);color:var(--ink);padding:14px;font:600 14px var(--font-mono)">.torn</div></div>
+    <div class="panel"><span class="label">Duotone halftone</span><div class="halftone" style="height:70px;background-color:var(--lavender);border-radius:var(--radius)"></div></div>
+    <div class="panel"><span class="label">Sticky-note tags</span><div class="row-flex"><span class="tag local">Aussie</span><span class="tag new">New</span><span class="tag count">35 tracks</span></div></div>
+  </div>
+
+  <h2 class="sec">Components</h2>
+  <div class="panel" style="margin-bottom:20px"><span class="label">Buttons</span>
+    <div class="row-flex"><button class="btn">Compact all</button><button class="btn on">Hide played</button><button class="btn danger armed">Tap again to reset</button></div>
+  </div>
+  <div class="set torn"><h2>Set 1</h2><span class="label">12 tracks</span></div>
+  <div id="cards"></div>
+</main>
+<script src="brand.js"></script>
+<script>
+{
+  document.getElementById("mark").innerHTML = RADIO_ART.mark;
+  document.getElementById("mark2").innerHTML = RADIO_ART.mark;
+  document.getElementById("collage").innerHTML = RADIO_ART.collage;
+  const tick = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+  const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  const card = (n, cls, label, played) => `
+    <p class="label" style="margin:22px 0 4px">${label}</p>
+    <div class="card ${cls}">
+      <div><button class="tick" aria-label="Mark played">${tick}</button><div class="num">${n}</div></div>
+      <div>
+        <div class="head"><span class="title">Australian Summer</span><span class="artist">Blue Communications</span><span class="tags"><span class="tag local">Aussie</span></span><button class="acc" aria-label="Show or hide facts">${chev}</button></div>
+        <div class="meta">Blue Communications (2026)</div>
+        <p class="hook-line"><span class="hook">Naarm three-piece, and this single turns one this week.</span></p>
+        <ul class="facts"><li>Formed late 2024 in Melbourne's northern suburbs.</li><li>Picked up by 3RRR, PBS and NTS.</li></ul>
+        <div class="segue">Segue: pairs with The Seven Ups, also from Naarm.</div>
+        <div class="playedat">${played || ""}</div>
+      </div>
+    </div>`;
+  document.getElementById("cards").innerHTML =
+    card(1, "", "Track card / default") +
+    card(2, "next", "Track card / up next") +
+    card(3, "played", "Track card / played", "Played 9:42 pm") +
+    card(4, "closed", "Track card / closed");
+}
+</script>
+</body>
+</html>

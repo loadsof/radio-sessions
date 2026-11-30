@@ -10,7 +10,8 @@
   try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 
-  const tickSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+  document.getElementById("mark").innerHTML = window.RADIO_ART.mark;
+  const tickSvg = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
   const chevSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
   let total = 0;
 
@@ -19,7 +20,7 @@
     document.querySelectorAll(".card").forEach(c => {
       const p = !!state[c.id];
       c.classList.toggle("played", p);
-      c.querySelector(".playedat").textContent = p ? "Played at " + state[c.id] : "";
+      c.querySelector(".playedat").textContent = p ? "Played " + state[c.id] : "";
       c.classList.remove("next");
       if (p) done++;
       else if (!nextSet) { c.classList.add("next"); nextSet = true; }
@@ -39,12 +40,14 @@
   function build(show) {
     document.title = show.title + " | On-Air Track Notes";
     const d = new Date(show.date + "T00:00:00").toLocaleDateString("en-AU", {weekday:"short", day:"numeric", month:"short"});
-    document.getElementById("showTitle").textContent = `${show.title} (${d})`;
+    document.getElementById("showTitle").textContent = `${show.title}, ${d}`;
     list.innerHTML = "";
     let n = 0;
-    show.sets.forEach(set => {
+    show.sets.forEach((set, si) => {
       const h = document.createElement("div");
-      h.className = "set"; h.textContent = set.name;
+      h.className = "set torn";
+      h.style.setProperty("--set-bg", `var(--set-${(si % 5) + 1})`);
+      h.innerHTML = `<h2>${esc(set.name)}</h2><span class="label">${set.tracks.length} tracks</span>`;
       list.appendChild(h);
       set.tracks.forEach(tr => {
         n++;
@@ -56,8 +59,8 @@
           <div>
             <div class="head"><span class="title">${esc(tr.title)}</span><span class="artist">${esc(tr.artist)}</span><span class="tags">${tags}</span><button class="acc" aria-expanded="true" aria-label="Show or hide facts">${chevSvg}</button></div>
             <div class="meta">${esc(tr.album || "")}</div>
-            <div class="hook">${esc(tr.hook || "")}</div>
-            <ul>${(tr.facts || []).map(x => "<li>" + esc(x) + "</li>").join("")}</ul>
+            <p class="hook-line"><span class="hook">${esc(tr.hook || "")}</span></p>
+            <ul class="facts">${(tr.facts || []).map(x => "<li>" + esc(x) + "</li>").join("")}</ul>
             ${tr.segue ? '<div class="segue">' + esc(tr.segue) + "</div>" : ""}
             <div class="playedat"></div>
           </div>`;

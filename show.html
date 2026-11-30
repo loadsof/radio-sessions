@@ -5,24 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>On-Air Track Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="top">
+<header class="bar-top">
+  <div class="row">
+    <a class="brand" href="./" aria-label="All shows"><span id="mark"></span></a>
     <a class="back" href="./">&larr; All shows</a>
-    <h1 id="showTitle">On-Air Track Notes</h1>
     <span class="count" id="count"></span>
     <div class="controls">
-      <button id="compactBtn" title="Open or close the facts on every track">Compact all</button>
-      <button id="hideBtn" title="Hide tracks already played">Hide played</button>
-      <button id="nextBtn" title="Scroll to the next unplayed track">Jump to next</button>
-      <button id="resetBtn" class="danger">Reset</button>
+      <button class="btn" id="compactBtn" title="Open or close the facts on every track">Compact all</button>
+      <button class="btn" id="hideBtn" title="Hide tracks already played">Hide played</button>
+      <button class="btn" id="nextBtn" title="Scroll to the next unplayed track">Jump to next</button>
+      <button class="btn danger" id="resetBtn">Reset</button>
     </div>
+    <h1 class="show-title" id="showTitle">On-Air Track Notes</h1>
   </div>
-  <div class="bar"><div id="bar"></div></div>
+  <div class="progress"><div id="bar"></div></div>
 </header>
 <main id="list"><p class="msg">Loading show...</p></main>
+<script src="brand.js"></script>
 <script src="show.js"></script>
 </body>
 </html>
