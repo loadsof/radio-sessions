@@ -7,100 +7,112 @@
 <title>Style Guide | On-Air Track Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
 <style>
-  .sg h2.sec{font:800 30px/1.1 var(--font-display);font-stretch:88%;letter-spacing:-.015em;margin:var(--s-8) 0 var(--s-2);border-top:1.5px solid var(--text);padding-top:var(--s-4)}
-  .sg .lede{color:var(--text-2);max-width:62ch;margin:0 0 var(--s-5)}
-  .sg ul.rules{padding-left:20px;max-width:70ch}
-  .sg ul.rules li{margin:6px 0}
-  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-  .sw{background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-  .sw i{display:block;height:84px}
-  .sw div{padding:10px 12px}
-  .sw b{display:block;font:700 15px/1.2 var(--font-display)}
-  .sw span{display:block;font:500 12px/1.5 var(--font-mono);color:var(--text-3)}
-  .type-row{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
-  .demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;align-items:start}
-  .panel{background:var(--surface);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
-  .panel .label{display:block;margin-bottom:10px}
+  .sg-sec{margin-top:28px}
+  .sg-sec h2{margin:0 0 4px;font:700 22px/1.2 var(--font)}
+  .lede{color:var(--text-2);max-width:64ch;margin:0 0 16px}
+  .rules{list-style:none;padding:0;margin:0}
+  .rules li{position:relative;padding-left:20px;margin:8px 0}
+  .rules li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+  .sw{border-radius:var(--r);overflow:hidden;background:var(--surface);box-shadow:var(--lift), inset 0 0 0 1px var(--border)}
+  .sw i{display:block;height:70px}
+  .sw div{padding:8px 10px;font-size:13px;line-height:1.4}
+  .sw b{display:block;font-size:14px}
+  .sw span{color:var(--text-3);display:block}
+  .type-row{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:baseline;padding:12px 0;border-top:1px dashed var(--border)}
   .row-flex{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-  @media (max-width:600px){.type-row{grid-template-columns:1fr;gap:4px}}
+  .demo-pile{position:relative;height:120px}
+  @media (max-width:600px){.type-row{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
-<body class="sg">
-<header class="bar-top">
+<body>
+<div class="ticker">
+  <span class="ticker-tag"><i></i>ON AIR</span>
+  <div class="ticker-track"><div class="ticker-run" id="tickerRun"></div></div>
+</div>
+<header class="site-header">
   <div class="row">
-    <a class="brand" href="./"><span id="mark"></span><b>On-Air Track Notes</b></a>
-    <a class="back" href="./" style="margin-left:auto">&larr; Archive</a>
+    <a class="brand" href="./">
+      <span class="brand-tile" id="tile"></span>
+      <span><span class="brand-name">On-Air Track Notes</span><span class="brand-tag">style guide, v2 :)</span></span>
+    </a>
+    <nav class="group" data-label="Navigation">
+      <a class="btn" href="./">Archive</a>
+    </nav>
   </div>
 </header>
 <main>
-  <section class="hero">
-    <div>
-      <span class="label">Design system v1</span>
-      <h1 class="display">How should the notes look on air?</h1>
-      <p>A paper trail of research: paper, ink, sticky notes and torn scraps. Inspired by Play's identity for OpenResearch, rebuilt as original artwork for a radio studio.</p>
-    </div>
-    <div id="collage"></div>
+  <section class="panel">
+    <h2 style="margin:0 0 6px;font:700 26px/1.2 var(--font)">How should the notes look on air?</h2>
+    <p class="lede" style="margin:0">Friendly early-web energy, referencing 28awesomebugs.org: Comic type, a pale aqua page, a glossy blue header and ticker, white button groups with chunky shadows, and a heap of round bubbles. All artwork here is original.</p>
   </section>
 
-  <h2 class="sec">Principles</h2>
-  <ul class="rules">
-    <li><b>Paper first.</b> Content sits on paper sheets; colour arrives as sticky notes, highlighter and torn scraps, never as big gradients.</li>
-    <li><b>Black for rigour.</b> Ink text, ink outlines and ink buttons carry the structure. Pastels are for meaning, not decoration.</li>
-    <li><b>Question-led headlines.</b> Big headings ask a question; everything under them is scannable detail.</li>
-    <li><b>Analog imagery.</b> Duotone halftone, torn edges, slight tilts (about 1 to 2 degrees) and pins. Drawn in SVG, no stock photos.</li>
-    <li><b>Readable at a glance.</b> On air, the opening line is highlighted and state (next, played) is obvious from across the desk.</li>
-  </ul>
+  <section class="panel sg-sec">
+    <h2>Principles</h2>
+    <ul class="rules">
+      <li><b>Fun first, still readable.</b> Comic type and smileys keep it light, but on-air text stays big and high contrast.</li>
+      <li><b>Toolbar buttons.</b> White buttons sit in labelled groups and press down with a 2px shadow. Hover and "on" turn them blue.</li>
+      <li><b>The ticker tells you what's next.</b> On a show page, the ON AIR bar scrolls the next track and how many are left.</li>
+      <li><b>Bubbles for imagery.</b> Round records in bright label colours, heaped along the bottom like a pile of bugs.</li>
+      <li><b>Green means done.</b> Ticks, bullets, progress and the played stamp all use the same green.</li>
+    </ul>
+  </section>
 
-  <h2 class="sec">Colour</h2>
-  <p class="lede">Sampled from the case study palette. Pastels always take ink text. In the night theme the paper turns to ink, and the sticky notes stay pastel.</p>
-  <div class="swatches">
-    <div class="sw"><i style="background:#F3F0ED;border-bottom:1px solid var(--rule)"></i><div><b>Paper</b><span>#F3F0ED</span><span>Page ground</span></div></div>
-    <div class="sw"><i style="background:#141515"></i><div><b>Ink</b><span>#141515</span><span>Text, outlines, buttons</span></div></div>
-    <div class="sw"><i style="background:#F2A493"></i><div><b>Coral</b><span>#F2A493</span><span>Set 1, New tag, Latest</span></div></div>
-    <div class="sw"><i style="background:#B4766D"></i><div><b>Redwood</b><span>#B4766D</span><span>Pins, illustration</span></div></div>
-    <div class="sw"><i style="background:#D7CA70"></i><div><b>Ochre</b><span>#D7CA70</span><span>Up next note</span></div></div>
-    <div class="sw"><i style="background:#D7E295"></i><div><b>Honeydew</b><span>#D7E295</span><span>Highlighter, played stamp</span></div></div>
-    <div class="sw"><i style="background:#5E966C"></i><div><b>Evergreen</b><span>#5E966C</span><span>Progress, played</span></div></div>
-    <div class="sw"><i style="background:#A5C7F3"></i><div><b>Sky</b><span>#A5C7F3</span><span>Set 2, Aussie tag</span></div></div>
-    <div class="sw"><i style="background:#6D78CE"></i><div><b>Ocean</b><span>#6D78CE</span><span>Halftone, focus, segues</span></div></div>
-    <div class="sw"><i style="background:#F6C9F8"></i><div><b>Lavender</b><span>#F6C9F8</span><span>Set 3</span></div></div>
-    <div class="sw"><i style="background:#A871A5"></i><div><b>Orchid</b><span>#A871A5</span><span>Illustration</span></div></div>
-  </div>
+  <section class="sg-sec">
+    <h2>Colour</h2>
+    <p class="lede">Sampled from the reference site. Bubble colours are reserved for imagery, not text.</p>
+    <div class="swatches">
+      <div class="sw"><i style="background:#E0F7FA"></i><div><b>Aqua</b><span>#E0F7FA</span><span>Page ground</span></div></div>
+      <div class="sw"><i style="background:linear-gradient(#E7EFFA,#D1E2FF)"></i><div><b>Sky gradient</b><span>#E7EFFA to #D1E2FF</span><span>Header</span></div></div>
+      <div class="sw"><i style="background:#1B2838"></i><div><b>Navy</b><span>#1B2838</span><span>Text</span></div></div>
+      <div class="sw"><i style="background:#5B6B7F"></i><div><b>Slate</b><span>#5B6B7F</span><span>Labels, meta</span></div></div>
+      <div class="sw"><i style="background:#C9D6E8"></i><div><b>Press</b><span>#C9D6E8</span><span>Chunky shadow</span></div></div>
+      <div class="sw"><i style="background:#2196F3"></i><div><b>Blue</b><span>#2196F3</span><span>Hover, on, up next</span></div></div>
+      <div class="sw"><i style="background:linear-gradient(#1E6ABF,#1550A0)"></i><div><b>Ticker blue</b><span>#1E6ABF to #1550A0</span><span>Ticker, set bars</span></div></div>
+      <div class="sw"><i style="background:#4CAF50"></i><div><b>Green</b><span>#4CAF50</span><span>Played, bullets</span></div></div>
+      <div class="sw"><i style="background:#FFF59D"></i><div><b>Highlighter</b><span>#FFF59D</span><span>Opening line</span></div></div>
+      <div class="sw"><i style="background:conic-gradient(#F44336 0 12.5%,#FF9800 0 25%,#FFEB3B 0 37.5%,#4CAF50 0 50%,#2196F3 0 62.5%,#9C27B0 0 75%,#E91E63 0 87.5%,#00BCD4 0)"></i><div><b>Bubbles</b><span>8 label colours</span><span>Imagery only</span></div></div>
+    </div>
+  </section>
 
-  <h2 class="sec">Type</h2>
-  <p class="lede">Open substitutes for the licensed originals: Archivo (for National 2), Inter (for Atlas Grotesk), IBM Plex Mono (for Atlas Typewriter).</p>
-  <div class="type-row"><span class="label">Display / Archivo 800</span><span class="display" style="font-size:48px">Bigger questions</span></div>
-  <div class="type-row"><span class="label">Heading / Archivo 800</span><span class="show-title" style="flex-basis:auto">Thursday night show</span></div>
-  <div class="type-row"><span class="label">Track title / Archivo 700</span><span class="title">Dragonball Durag</span></div>
-  <div class="type-row"><span class="label">Opening line / Inter 600</span><span><span class="hook">Thundercat's ode to anime and headwear.</span></span></div>
-  <div class="type-row"><span class="label">Body / Inter 400</span><span>Co-produced with Flying Lotus. The album wrestles with grief.</span></div>
-  <div class="type-row"><span class="label">Label / Plex Mono 500</span><span class="label" style="font-size:13px">It Is What It Is (2020)</span></div>
+  <section class="panel sg-sec">
+    <h2>Type</h2>
+    <p class="lede">One family: Comic Sans MS, falling back to Comic Neue on phones that don't have it.</p>
+    <div class="type-row"><span class="label">Display / 46 bold</span><span style="font:700 40px/1.1 var(--font)">What are we spinning tonight?</span></div>
+    <div class="type-row"><span class="label">Show title / 28 bold</span><span class="show-title" style="flex-basis:auto">Thursday night show</span></div>
+    <div class="type-row"><span class="label">Track title / 21 bold</span><span class="title">Dragonball Durag</span></div>
+    <div class="type-row"><span class="label">Opening line / 17 bold</span><span><span class="hook">Thundercat's ode to anime and headwear.</span></span></div>
+    <div class="type-row"><span class="label">Body / 16</span><span>Co-produced with Flying Lotus.</span></div>
+    <div class="type-row"><span class="label">Group label / 10 caps</span><span class="label">Show controls</span></div>
+  </section>
 
-  <h2 class="sec">Imagery</h2>
-  <div class="demo-grid">
-    <div class="panel"><span class="label">Brand mark</span><div style="width:72px" id="mark2"></div></div>
-    <div class="panel"><span class="label">Torn paper edge</span><div class="torn" style="--pad:14px;background:var(--coral);color:var(--ink);padding:14px;font:600 14px var(--font-mono)">.torn</div></div>
-    <div class="panel"><span class="label">Duotone halftone</span><div class="halftone" style="height:70px;background-color:var(--lavender);border-radius:var(--radius)"></div></div>
-    <div class="panel"><span class="label">Sticky-note tags</span><div class="row-flex"><span class="tag local">Aussie</span><span class="tag new">New</span><span class="tag count">35 tracks</span></div></div>
-  </div>
+  <section class="sg-sec">
+    <h2>Imagery</h2>
+    <div class="panel"><span class="label">Record bubbles</span><div class="demo-pile pile" id="demoPile"></div></div>
+  </section>
 
-  <h2 class="sec">Components</h2>
-  <div class="panel" style="margin-bottom:20px"><span class="label">Buttons</span>
-    <div class="row-flex"><button class="btn">Compact all</button><button class="btn on">Hide played</button><button class="btn danger armed">Tap again to reset</button></div>
-  </div>
-  <div class="set torn"><h2>Set 1</h2><span class="label">12 tracks</span></div>
-  <div id="cards"></div>
+  <section class="sg-sec">
+    <h2>Components</h2>
+    <div class="row-flex" style="margin-bottom:16px">
+      <div class="group" data-label="Show controls"><button class="btn">Compact all</button><button class="btn on">Hide played</button><button class="btn danger armed">Tap again to reset</button></div>
+      <span class="tag local">Aussie</span><span class="tag new">New</span><span class="tag">35 tracks</span>
+    </div>
+    <div class="progress-bar" style="max-width:420px"><div style="width:38%"></div></div>
+    <div class="set"><h2>Set 1</h2><span class="label">12 tracks</span></div>
+    <div id="cards"></div>
+  </section>
 </main>
 <script src="brand.js"></script>
 <script>
 {
-  document.getElementById("mark").innerHTML = RADIO_ART.mark;
-  document.getElementById("mark2").innerHTML = RADIO_ART.mark;
-  document.getElementById("collage").innerHTML = RADIO_ART.collage;
+  const art = RADIO_ART;
+  document.getElementById("tile").innerHTML = art.tile;
+  art.pile(document.getElementById("demoPile"));
+  art.ticker(["Welcome to the style guide :)", "Up next: lots of buttons", "Green means done"]);
   const tick = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
   const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
   const card = (n, cls, label, played) => `
@@ -119,7 +131,7 @@
   document.getElementById("cards").innerHTML =
     card(1, "", "Track card / default") +
     card(2, "next", "Track card / up next") +
-    card(3, "played", "Track card / played", "Played 9:42 pm") +
+    card(3, "played", "Track card / played", "Played 9:42 pm :)") +
     card(4, "closed", "Track card / closed");
 }
 </script>

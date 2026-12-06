@@ -7,30 +7,41 @@
 <title>Radio Show Archive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="bar-top">
+<div class="ticker" aria-label="News ticker">
+  <span class="ticker-tag"><i></i>ON AIR</span>
+  <div class="ticker-track"><div class="ticker-run" id="tickerRun"></div></div>
+</div>
+<header class="site-header">
   <div class="row">
-    <a class="brand" href="./"><span id="mark"></span><b>On-Air Track Notes</b></a>
+    <a class="brand" href="./">
+      <span class="brand-tile" id="tile"></span>
+      <span><span class="brand-name">On-Air Track Notes</span><span class="brand-tag">the coolest show notes on the internet :)</span></span>
+    </a>
+    <nav class="group" data-label="Navigation">
+      <a class="btn" href="#shows">Shows</a>
+      <a class="btn" href="styleguide.html">Style guide</a>
+    </nav>
   </div>
 </header>
 <main>
   <section class="hero">
-    <div>
-      <span class="label">Radio show archive</span>
-      <h1 class="display">What are we spinning tonight?</h1>
-      <p>Research notes for every show. Open one on air to tick tracks off as they play.</p>
-    </div>
-    <div id="collage"></div>
+    <span class="label">Radio show archive</span>
+    <h1>What are we spinning tonight?</h1>
+    <p>Every show's track notes live here. Open one on air and tick tracks off as they play :)</p>
+    <div class="pile" id="pile" aria-hidden="true"></div>
   </section>
 
-  <div class="shows-head"><h2>Shows</h2><span class="label" id="showCount"></span></div>
-  <div id="shows"><p class="msg">Loading shows...</p></div>
+  <section class="panel" id="shows">
+    <div class="panel-head"><h2>Shows</h2><span class="label" id="showCount"></span></div>
+    <div id="showList"><p class="msg">Loading shows...</p></div>
+  </section>
 
-  <p class="foot"><a href="styleguide.html">Style guide</a></p>
+  <p class="foot">Made for the studio desk. Best on a laptop, works on a phone.</p>
 </main>
 <script src="brand.js"></script>
 <script src="index.js"></script>

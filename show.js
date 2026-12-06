@@ -10,7 +10,9 @@
   try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 
-  document.getElementById("mark").innerHTML = window.RADIO_ART.mark;
+  const art = window.RADIO_ART;
+  document.getElementById("tile").innerHTML = art.tile;
+  const tracks = [];
   const tickSvg = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
   const chevSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
   let total = 0;
@@ -20,13 +22,25 @@
     document.querySelectorAll(".card").forEach(c => {
       const p = !!state[c.id];
       c.classList.toggle("played", p);
-      c.querySelector(".playedat").textContent = p ? "Played " + state[c.id] : "";
+      c.querySelector(".playedat").textContent = p ? "Played " + state[c.id] + " :)" : "";
       c.classList.remove("next");
       if (p) done++;
       else if (!nextSet) { c.classList.add("next"); nextSet = true; }
     });
     document.getElementById("count").textContent = `${done} of ${total} played`;
     document.getElementById("bar").style.width = (total ? done / total * 100 : 0) + "%";
+    updateTicker(done);
+  }
+  let lastTicker = "";
+  function updateTicker(done) {
+    const left = tracks.filter(t => !state[t.id]);
+    const items = left.length
+      ? [`Up next: ${left[0].title} by ${left[0].artist}`]
+          .concat(left[1] ? [`Then: ${left[1].title} by ${left[1].artist}`] : [])
+          .concat([`${done} of ${total} played`, left.length === 1 ? "Last track of the night :)" : `${left.length} tracks to go`])
+      : [`All ${total} tracks played. Great show :)`];
+    const key = items.join("|");
+    if (key !== lastTicker) { lastTicker = key; art.ticker(items); }
   }
   function syncCompactLabel() {
     compactBtn.textContent = document.querySelector(".card:not(.closed)") ? "Compact all" : "Expand all";
@@ -45,14 +59,14 @@
     let n = 0;
     show.sets.forEach((set, si) => {
       const h = document.createElement("div");
-      h.className = "set torn";
-      h.style.setProperty("--set-bg", `var(--set-${(si % 5) + 1})`);
+      h.className = "set";
       h.innerHTML = `<h2>${esc(set.name)}</h2><span class="label">${set.tracks.length} tracks</span>`;
       list.appendChild(h);
       set.tracks.forEach(tr => {
         n++;
         const el = document.createElement("div");
         el.className = "card"; el.id = "t" + n;
+        tracks.push({id: el.id, title: tr.title, artist: tr.artist});
         const tags = (tr.tags || []).map(t => t === "local" ? '<span class="tag local">Aussie</span>' : t === "new" ? '<span class="tag new">New</span>' : "").join("");
         el.innerHTML = `
           <div><button class="tick" aria-label="Mark played">${tickSvg}</button><div class="num">${n}</div></div>
@@ -99,10 +113,11 @@
 
   if (!/^[\w-]+$/.test(slug)) {
     list.innerHTML = '<p class="msg">No show picked. <a href="./">Go to the archive</a>.</p>';
+    art.ticker(["No show picked. Head back to the archive :)"]);
   } else {
     fetch("shows/" + slug + ".json", {cache: "no-cache"})
       .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(build)
-      .catch(() => { list.innerHTML = '<p class="msg">Couldn\'t find that show. <a href="./">Back to the archive</a>.</p>'; });
+      .catch(() => { list.innerHTML = '<p class="msg">Couldn\'t find that show. <a href="./">Back to the archive</a>.</p>'; art.ticker(["Couldn't find that show"]); });
   }
 }

@@ -1,86 +1,75 @@
 /*
-  On-Air Track Notes design tokens
-  Inspired by Play's OpenResearch identity: a research paper trail of paper,
-  ink and sticky notes. Muted and vibrant hues sit on paper; black brings rigour.
-  Palette sampled from the case study. Typefaces are open substitutes for
-  National 2 (Archivo), Atlas Grotesk (Inter) and Atlas Typewriter (IBM Plex Mono).
+  On-Air Track Notes design tokens, v2
+  Referencing 28awesomebugs.org: friendly early-web energy. Comic type, pale aqua
+  page, a glossy pale-blue header, white button groups with chunky bottom
+  shadows, a blue news ticker and a pile of round "bubbles".
 */
 :root{
   /* Core */
-  --paper:#F3F0ED;
-  --paper-2:#E9E4DE;      /* card shadow plane, rules */
+  --aqua:#E0F7FA;          /* page ground */
+  --sky-1:#E7EFFA;         /* header gradient top */
+  --sky-2:#D1E2FF;         /* header gradient bottom */
   --white:#FFFFFF;
-  --ink:#141515;
-  --ink-2:#4A4A47;        /* secondary text on paper */
-  --ink-3:#77756F;        /* tertiary text, meta */
+  --navy:#1B2838;          /* ink */
+  --slate:#5B6B7F;         /* group labels, meta */
+  --line:#CDD7E3;          /* borders */
+  --shadow-blue:#C9D6E8;   /* chunky button shadow */
+  --blue:#2196F3;          /* hover, primary, ticked */
+  --ticker-1:#1E6ABF;      /* ticker gradient top */
+  --ticker-2:#1550A0;      /* ticker gradient bottom */
+  --ticker-edge:#0D3678;
+  --green:#4CAF50;         /* bullets, played */
+  --yellow:#FFF59D;        /* highlighter */
 
-  /* Sticky-note and ink accents */
-  --coral:#F2A493;
-  --redwood:#B4766D;
-  --ochre:#D7CA70;
-  --honeydew:#D7E295;
-  --evergreen:#5E966C;
-  --sky:#A5C7F3;
-  --ocean:#6D78CE;
-  --lavender:#F6C9F8;
-  --orchid:#A871A5;
+  /* Bubble colours (record labels) */
+  --b-red:#F44336; --b-orange:#FF9800; --b-yellow:#FFEB3B; --b-green:#4CAF50;
+  --b-blue:#2196F3; --b-purple:#9C27B0; --b-pink:#E91E63; --b-cyan:#00BCD4;
 
   /* Roles */
-  --bg:var(--paper);
+  --bg:var(--aqua);
   --surface:var(--white);
-  --surface-ink:var(--ink);
-  --text:var(--ink);
-  --text-2:var(--ink-2);
-  --text-3:var(--ink-3);
-  --rule:#D9D3CB;
-  --focus:var(--ocean);
-  --played:var(--evergreen);
-  --next:var(--ochre);
-  --highlight:var(--honeydew);
-  --tag-local:var(--sky);
-  --tag-new:var(--coral);
-  --set-1:var(--coral);
-  --set-2:var(--sky);
-  --set-3:var(--lavender);
-  --set-4:var(--honeydew);
-  --set-5:var(--ochre);
+  --text:var(--navy);
+  --text-2:#3A4A5E;
+  --text-3:var(--slate);
+  --border:var(--line);
+  --press:var(--shadow-blue);
+  --primary:var(--blue);
+  --on-primary:#FFFFFF;
+  --header-bg:linear-gradient(var(--sky-1), var(--sky-2));
+  --highlight:var(--yellow);
+  --played:var(--green);
+  --tag-local-bg:#BBDEFB; --tag-local-fg:#0D47A1;
+  --tag-new-bg:#FFE082;   --tag-new-fg:#6D4C00;
+  --tag-count-bg:#C8E6C9; --tag-count-fg:#1B5E20;
 
   /* Type */
-  --font-display:"Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-body:"Inter", "Helvetica Neue", Arial, sans-serif;
-  --font-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --fs-display:clamp(40px, 7vw, 72px);
-  --fs-h1:clamp(24px, 3.4vw, 32px);
-  --fs-title:22px;
-  --fs-body:17px;
-  --fs-small:14px;
-  --fs-label:12px;
-  --lh-tight:1.05;
-  --lh-body:1.5;
+  --font:"Comic Sans MS", "Comic Sans", "Comic Neue", "Chalkboard SE", cursive;
+  --fs-display:clamp(30px, 5vw, 46px);
+  --fs-h1:clamp(22px, 3vw, 28px);
+  --fs-title:21px;
+  --fs-body:16px;
+  --fs-small:14.4px;
+  --fs-label:10px;
 
-  /* Space, shape, depth */
-  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:72px;
-  --radius:6px;
-  --radius-lg:14px;
-  --shadow:0 1px 0 var(--paper-2), 0 6px 18px -10px rgba(20,21,21,.28);
-  --shadow-lift:0 2px 0 var(--paper-2), 0 14px 28px -14px rgba(20,21,21,.38);
-  --tilt-a:-1.5deg;
-  --tilt-b:1.2deg;
+  /* Shape and depth */
+  --r-sm:6px; --r:8px; --r-lg:12px; --r-pill:999px;
+  --lift:0 2px 0 var(--press);
+  --lift-2:0 3px 0 var(--press), 0 8px 18px -10px rgba(27,40,56,.35);
 }
 
-/* Night studio: same paper trail, lights down */
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#141515;
-    --surface:#1F201F;
-    --surface-ink:#F3F0ED;
-    --text:#F3F0ED;
-    --text-2:#C9C4BC;
-    --text-3:#9C978F;
-    --rule:#33342F;
-    --paper-2:#0B0B0B;
-    --shadow:0 1px 0 #0B0B0B, 0 6px 18px -10px rgba(0,0,0,.6);
-    --shadow-lift:0 2px 0 #0B0B0B, 0 14px 28px -14px rgba(0,0,0,.7);
-    --focus:var(--sky);
+    --bg:#0E1A2B;
+    --surface:#17243A;
+    --text:#E6EEF8;
+    --text-2:#C3D0E0;
+    --text-3:#8FA2BA;
+    --border:#2A3B57;
+    --press:#0A1322;
+    --header-bg:linear-gradient(#1C2B45, #15223A);
+    --highlight:#5C5420;
+    --tag-local-bg:#1E3A5F; --tag-local-fg:#BBDEFB;
+    --tag-new-bg:#5A4510;   --tag-new-fg:#FFE082;
+    --tag-count-bg:#1F4224; --tag-count-fg:#C8E6C9;
   }
 }
