@@ -44,6 +44,7 @@
 
   /* Type */
   --font:"Comic Sans MS", "Comic Sans", "Comic Neue", "Chalkboard SE", cursive;
+  --font-text:"Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;  /* reading copy in sets */
   --fs-display:clamp(30px, 5vw, 46px);
   --fs-h1:clamp(22px, 3vw, 28px);
   --fs-title:21px;
