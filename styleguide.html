@@ -5,27 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Style Guide | On-Air Track Notes</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
 <style>
-  .sg-sec{margin-top:28px}
-  .sg-sec h2{margin:0 0 4px;font:700 22px/1.2 var(--font)}
-  .lede{color:var(--text-2);max-width:64ch;margin:0 0 16px}
+  .sg-sec{margin-top:22px}
+  .sg-sec h2{margin:0 0 4px;font:700 21px/1.2 var(--head);letter-spacing:-.01em}
+  .lede{color:var(--text-2);max-width:66ch;margin:0 0 16px;font-weight:500}
   .rules{list-style:none;padding:0;margin:0}
-  .rules li{position:relative;padding-left:20px;margin:8px 0}
-  .rules li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--green)}
-  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
-  .sw{border-radius:var(--r);overflow:hidden;background:var(--surface);box-shadow:var(--lift), inset 0 0 0 1px var(--border)}
+  .rules li{position:relative;padding-left:22px;margin:9px 0}
+  .rules li::before{content:"";position:absolute;left:5px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .sw{border-radius:var(--r);overflow:hidden;background:var(--paper);box-shadow:var(--lift), 0 0 0 1px var(--line)}
   .sw i{display:block;height:70px}
-  .sw div{padding:8px 10px;font-size:13px;line-height:1.4}
-  .sw b{display:block;font-size:14px}
+  .sw div{padding:9px 11px 10px;font-size:13px;line-height:1.4}
+  .sw b{display:block;font:700 14px/1.3 var(--head)}
   .sw span{color:var(--text-3);display:block}
-  .type-row{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:baseline;padding:12px 0;border-top:1px dashed var(--border)}
+  .type-row{display:grid;grid-template-columns:210px 1fr;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
   .row-flex{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
   .demo-pile{position:relative;height:120px}
+  .demo-label{display:inline-block;margin:22px 0 2px;padding:5px 12px;border-radius:var(--r-pill);background:#fffdf8e6;box-shadow:var(--lift);font:600 12.5px/1 var(--font);color:var(--text-3)}
+  @media (prefers-color-scheme: dark){.demo-label{background:#1d211ee6}}
   @media (max-width:600px){.type-row{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
@@ -38,7 +37,7 @@
   <div class="row">
     <a class="brand" href="./">
       <span class="brand-tile" id="tile"></span>
-      <span><span class="brand-name">On-Air Track Notes</span><span class="brand-tag">style guide, v2 :)</span></span>
+      <span><span class="brand-name">On-Air Track Notes</span><span class="brand-tag">style guide, v3</span></span>
     </a>
     <nav class="group" data-label="Navigation">
       <a class="btn" href="./">Archive</a>
@@ -47,60 +46,57 @@
 </header>
 <main>
   <section class="panel">
-    <h2 style="margin:0 0 6px;font:700 26px/1.2 var(--font)">How should the notes look on air?</h2>
-    <p class="lede" style="margin:0">Friendly early-web energy, referencing 28awesomebugs.org: Comic type, a pale aqua page, a glossy blue header and ticker, white button groups with chunky shadows, and a heap of round bubbles. All artwork here is original.</p>
+    <h2 style="margin:0 0 6px;font:700 28px/1.15 var(--head);letter-spacing:-.02em">How should the notes look on air?</h2>
+    <p class="lede" style="margin:0 0 6px">Calm and cosy, referencing the Cozeeclaw workspace: frosted cream panels floating over a painted meadow, pill buttons, a quiet green for anything done, and chat-style monospace for the words you read out. All artwork here is original.</p>
   </section>
 
   <section class="panel sg-sec">
     <h2>Principles</h2>
     <ul class="rules">
-      <li><b>Fun first, still readable.</b> Comic type and smileys keep it light, but on-air text stays big and high contrast.</li>
-      <li><b>Toolbar buttons.</b> White buttons sit in labelled groups and press down with a 2px shadow. Hover and "on" turn them blue.</li>
-      <li><b>The ticker tells you what's next.</b> On a show page, the ON AIR bar scrolls the next track and how many are left.</li>
-      <li><b>Bubbles for imagery.</b> Round records in bright label colours, heaped along the bottom like a pile of bugs.</li>
-      <li><b>Green means done.</b> Ticks, bullets, progress and the played stamp all use the same green.</li>
+      <li><b>The meadow stays behind.</b> Sky, a snowy peak, a lake and blossom sit on every page. Everything you read floats above it on frosted panels.</li>
+      <li><b>Pills, not boxes.</b> Buttons are round-ended pills in a soft capsule. Hover lifts a pill onto cream; "on" turns it green.</li>
+      <li><b>Read it like a chat.</b> The opening line is a green-edged Recap block, facts are set in Monaspace Neon like the chat window, and segues are cream message bubbles.</li>
+      <li><b>Green means done, and next.</b> Ticks, bullets, progress, the up-next ring and the played stamp share one green.</li>
+      <li><b>Dusk follows the system.</b> On a dark screen the meadow turns to evening and the panels go dusky.</li>
     </ul>
   </section>
 
-  <section class="sg-sec">
+  <section class="panel sg-sec">
     <h2>Colour</h2>
-    <p class="lede">Sampled from the reference site. Bubble colours are reserved for imagery, not text.</p>
+    <p class="lede">The Cozeeclaw palette, plus meadow colours for imagery.</p>
     <div class="swatches">
-      <div class="sw"><i style="background:#E0F7FA"></i><div><b>Aqua</b><span>#E0F7FA</span><span>Page ground</span></div></div>
-      <div class="sw"><i style="background:linear-gradient(#E7EFFA,#D1E2FF)"></i><div><b>Sky gradient</b><span>#E7EFFA to #D1E2FF</span><span>Header</span></div></div>
-      <div class="sw"><i style="background:#1B2838"></i><div><b>Navy</b><span>#1B2838</span><span>Text</span></div></div>
-      <div class="sw"><i style="background:#5B6B7F"></i><div><b>Slate</b><span>#5B6B7F</span><span>Labels, meta</span></div></div>
-      <div class="sw"><i style="background:#C9D6E8"></i><div><b>Press</b><span>#C9D6E8</span><span>Chunky shadow</span></div></div>
-      <div class="sw"><i style="background:#2196F3"></i><div><b>Blue</b><span>#2196F3</span><span>Hover, on, up next</span></div></div>
-      <div class="sw"><i style="background:linear-gradient(#1E6ABF,#1550A0)"></i><div><b>Ticker blue</b><span>#1E6ABF to #1550A0</span><span>Ticker, set bars</span></div></div>
-      <div class="sw"><i style="background:#4CAF50"></i><div><b>Green</b><span>#4CAF50</span><span>Played, bullets</span></div></div>
-      <div class="sw"><i style="background:#FFF59D"></i><div><b>Highlighter</b><span>#FFF59D</span><span>Opening line</span></div></div>
-      <div class="sw"><i style="background:conic-gradient(#F44336 0 12.5%,#FF9800 0 25%,#FFEB3B 0 37.5%,#4CAF50 0 50%,#2196F3 0 62.5%,#9C27B0 0 75%,#E91E63 0 87.5%,#00BCD4 0)"></i><div><b>Bubbles</b><span>8 label colours</span><span>Imagery only</span></div></div>
+      <div class="sw"><i style="background:#fffdf8;box-shadow:inset 0 -1px 0 #1f2a221f"></i><div><b>Paper</b><span>#fffdf8</span><span>Panels, pills</span></div></div>
+      <div class="sw"><i style="background:#1f2a22"></i><div><b>Ink</b><span>#1f2a22</span><span>Text</span></div></div>
+      <div class="sw"><i style="background:#5f6b62"></i><div><b>Soft</b><span>#5f6b62</span><span>Meta, labels</span></div></div>
+      <div class="sw"><i style="background:#3f8f5f"></i><div><b>Green</b><span>#3f8f5f</span><span>Done, up next</span></div></div>
+      <div class="sw"><i style="background:#f6e7c6;box-shadow:inset 0 0 0 2px #dcc493"></i><div><b>Kraft</b><span>#f6e7c6</span><span>Segue bubble</span></div></div>
+      <div class="sw"><i style="background:#ffd772"></i><div><b>Sunflower</b><span>#ffd772</span><span>"New" tag</span></div></div>
+      <div class="sw"><i style="background:#f4b8cc"></i><div><b>Blossom</b><span>#f4b8cc</span><span>Petals, ticker dots</span></div></div>
+      <div class="sw"><i style="background:#e9606a"></i><div><b>Tulip</b><span>#e9606a</span><span>Reset armed</span></div></div>
+      <div class="sw"><i style="background:linear-gradient(#7fb7ea,#b9d9f4 60%,#eef2ea)"></i><div><b>Sky</b><span>#7fb7ea to #eef2ea</span><span>Backdrop</span></div></div>
+      <div class="sw"><i style="background:linear-gradient(#6fb24f,#3f8a3a,#2a6a2c)"></i><div><b>Meadow</b><span>#6fb24f to #2a6a2c</span><span>Backdrop</span></div></div>
     </div>
   </section>
 
   <section class="panel sg-sec">
     <h2>Type</h2>
-    <p class="lede">Two families. Comic Sans MS (Comic Neue on phones without it) for titles, labels and buttons. Source Serif 4 for the reading copy inside sets, so facts are easy to scan on air.</p>
-    <div class="type-row"><span class="label">Display / 46 bold</span><span style="font:700 40px/1.1 var(--font)">What are we spinning tonight?</span></div>
-    <div class="type-row"><span class="label">Show title / 28 bold</span><span class="show-title" style="flex-basis:auto">Thursday night show</span></div>
-    <div class="type-row"><span class="label">Track title / 21 bold</span><span class="title">Dragonball Durag</span></div>
-    <div class="type-row"><span class="label">Opening line / Serif 18 semibold</span><span><span class="hook">Thundercat's ode to anime and headwear.</span></span></div>
-    <div class="type-row"><span class="label">Set body / Serif 17.5</span><span style="font:400 17.5px/1.55 var(--font-text)">Co-produced with Flying Lotus. The album wrestles with grief after the death of his close friend Mac Miller.</span></div>
-    <div class="type-row"><span class="label">Segue / Serif 16 italic</span><span style="font:italic 400 16px/1.45 var(--font-text)">Segue: another Thundercat track kicks off set 3.</span></div>
-    <div class="type-row"><span class="label">UI body / Comic 16</span><span>Every show's track notes live here.</span></div>
-    <div class="type-row"><span class="label">Group label / 10 caps</span><span class="label">Show controls</span></div>
+    <p class="lede">Three families, self-hosted under the SIL Open Font License: Instrument Sans for headings, DM Sans for the interface, Monaspace Neon for reading copy.</p>
+    <div class="type-row"><span class="label">Display / Instrument 50 bold</span><span style="font:700 40px/1.05 var(--head);letter-spacing:-.025em">What are we spinning tonight?</span></div>
+    <div class="type-row"><span class="label">Show title / Instrument 28 bold</span><span class="show-title" style="flex-basis:auto;margin:0">Thursday night show</span></div>
+    <div class="type-row"><span class="label">Track title / Instrument 20 bold</span><span class="title">Dragonball Durag</span></div>
+    <div class="type-row"><span class="label">Opening line / Mono 16 medium</span><span class="hook">Thundercat's ode to anime and headwear.</span></div>
+    <div class="type-row"><span class="label">Facts / Mono 15</span><span style="font:400 15px/1.65 var(--mono)">Co-produced with Flying Lotus.</span></div>
+    <div class="type-row"><span class="label">UI body / DM Sans 16</span><span>Every show's track notes live here.</span></div>
+    <div class="type-row"><span class="label">Label / DM Sans 11.5 semibold</span><span class="label">12 tracks</span></div>
   </section>
 
   <section class="sg-sec">
-    <h2>Imagery</h2>
-    <div class="panel"><span class="label">Record bubbles</span><div class="demo-pile pile" id="demoPile"></div></div>
+    <div class="panel"><span class="label">Record bubbles, in meadow colours</span><div class="demo-pile pile" id="demoPile"></div></div>
   </section>
 
   <section class="sg-sec">
-    <h2>Components</h2>
     <div class="row-flex" style="margin-bottom:16px">
-      <div class="group" data-label="Show controls"><button class="btn">Compact all</button><button class="btn on">Hide played</button><button class="btn danger armed">Tap again to reset</button></div>
+      <div class="group"><button class="btn">Compact all</button><button class="btn on">Hide played</button><button class="btn danger armed">Tap again to reset</button></div>
       <span class="tag local">Aussie</span><span class="tag new">New</span><span class="tag">35 tracks</span>
     </div>
     <div class="progress-bar" style="max-width:420px"><div style="width:38%"></div></div>
@@ -114,19 +110,19 @@
   const art = RADIO_ART;
   document.getElementById("tile").innerHTML = art.tile;
   art.pile(document.getElementById("demoPile"));
-  art.ticker(["Welcome to the style guide :)", "Up next: lots of buttons", "Green means done"]);
+  art.ticker(["Welcome to the style guide", "Up next: frosted panels and pills", "Green means done"]);
   const tick = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
   const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
   const card = (n, cls, label, played) => `
-    <p class="label" style="margin:22px 0 4px">${label}</p>
+    <span class="demo-label">${label}</span>
     <div class="card ${cls}">
       <div><button class="tick" aria-label="Mark played">${tick}</button><div class="num">${n}</div></div>
       <div>
         <div class="head"><span class="title">Australian Summer</span><span class="artist">Blue Communications</span><span class="tags"><span class="tag local">Aussie</span></span><button class="acc" aria-label="Show or hide facts">${chev}</button></div>
         <div class="meta">Blue Communications (2026)</div>
-        <p class="hook-line"><span class="hook">Naarm three-piece, and this single turns one this week.</span></p>
+        <p class="hook-line"><span class="hook">Naarm three-piece Blue Communications: this was their debut single.</span></p>
         <ul class="facts"><li>Formed late 2024 in Melbourne's northern suburbs.</li><li>Picked up by 3RRR, PBS and NTS.</li></ul>
-        <div class="segue">Segue: pairs with The Seven Ups, also from Naarm.</div>
+        <div class="segue">Segue: pairs with Fire, from the same record.</div>
         <div class="playedat">${played || ""}</div>
       </div>
     </div>`;

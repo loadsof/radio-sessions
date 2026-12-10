@@ -1,76 +1,92 @@
 /*
-  On-Air Track Notes design tokens, v2
-  Referencing 28awesomebugs.org: friendly early-web energy. Comic type, pale aqua
-  page, a glossy pale-blue header, white button groups with chunky bottom
-  shadows, a blue news ticker and a pile of round "bubbles".
+  On-Air Track Notes design tokens, v3
+  Referencing the Cozeeclaw workspace UI: frosted cream panels floating over a
+  painted meadow, pill buttons, Instrument Sans headings, DM Sans for the
+  interface, Monaspace Neon for reading copy, and one calm green for "done".
+  Fonts are self-hosted from fonts/ under the SIL Open Font License.
 */
-:root{
-  /* Core */
-  --aqua:#E0F7FA;          /* page ground */
-  --sky-1:#E7EFFA;         /* header gradient top */
-  --sky-2:#D1E2FF;         /* header gradient bottom */
-  --white:#FFFFFF;
-  --navy:#1B2838;          /* ink */
-  --slate:#5B6B7F;         /* group labels, meta */
-  --line:#CDD7E3;          /* borders */
-  --shadow-blue:#C9D6E8;   /* chunky button shadow */
-  --blue:#2196F3;          /* hover, primary, ticked */
-  --ticker-1:#1E6ABF;      /* ticker gradient top */
-  --ticker-2:#1550A0;      /* ticker gradient bottom */
-  --ticker-edge:#0D3678;
-  --green:#4CAF50;         /* bullets, played */
-  --yellow:#FFF59D;        /* highlighter */
+@font-face{font-family:"Instrument Sans";font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url("fonts/InstrumentSans.ttf") format("truetype")}
+@font-face{font-family:"DM Sans";font-weight:100 1000;font-display:swap;src:url("fonts/DMSans.ttf") format("truetype")}
+@font-face{font-family:"Monaspace Neon";font-weight:400;font-display:swap;src:local("Monaspace Neon"),local("MonaspaceNeon-Regular"),url("fonts/MonaspaceNeon-Regular.otf") format("opentype")}
+@font-face{font-family:"Monaspace Neon";font-weight:500;font-display:swap;src:local("MonaspaceNeon-Medium"),url("fonts/MonaspaceNeon-Medium.otf") format("opentype")}
+@font-face{font-family:"Monaspace Neon";font-weight:700;font-display:swap;src:local("MonaspaceNeon-Bold"),url("fonts/MonaspaceNeon-Bold.otf") format("opentype")}
 
-  /* Bubble colours (record labels) */
-  --b-red:#F44336; --b-orange:#FF9800; --b-yellow:#FFEB3B; --b-green:#4CAF50;
-  --b-blue:#2196F3; --b-purple:#9C27B0; --b-pink:#E91E63; --b-cyan:#00BCD4;
+:root{
+  /* Core (Cozeeclaw palette) */
+  --ink:#1f2a22;           /* text */
+  --soft:#5f6b62;          /* meta, labels */
+  --paper:#fffdf8;         /* cream panels and pills */
+  --line:#1f2a221f;        /* hairlines */
+  --green:#3f8f5f;         /* played, up next, bullets */
+  --green-d:#2f7a50;       /* hover on green, links */
+  --kraft:#f6e7c6;         /* segue note */
+  --kraft-d:#dcc493;
+  --sun:#ffd772;           /* "New" tag, sunflower */
+  --blossom:#f4b8cc;       /* cherry blossom */
+  --tulip:#e9606a;         /* reset armed */
+
+  /* Scene (painted backdrop) */
+  --sky-top:#7fb7ea;
+  --sky-mid:#b9d9f4;
+  --sky-low:#eef2ea;
+  --hill:#a9cf8a;
+  --lake:#8cc3e4;
+  --grass-1:#6fb24f;
+  --grass-2:#3f8a3a;
+  --grass-3:#2a6a2c;
+  --snow:#ffffff;
+  --rock:#8d9db6;
 
   /* Roles */
-  --bg:var(--aqua);
-  --surface:var(--white);
-  --text:var(--navy);
-  --text-2:#3A4A5E;
-  --text-3:var(--slate);
-  --border:var(--line);
-  --press:var(--shadow-blue);
-  --primary:var(--blue);
-  --on-primary:#FFFFFF;
-  --header-bg:linear-gradient(var(--sky-1), var(--sky-2));
-  --highlight:var(--yellow);
+  --text:var(--ink);
+  --text-2:#3d4a41;
+  --text-3:var(--soft);
+  --surface:var(--paper);
+  --glass:linear-gradient(#fffdf8d9, #fffdf8c2);  /* frosted panel */
+  --glass-edge:#ffffff66;
+  --glass-blur:blur(26px) saturate(1.35);
+  --chip:#1f2a2212;        /* neutral tag, like the model chip */
+  --hook-bg:#3f8f5f17;     /* opening line, like the Recap block */
+  --primary:var(--green);
+  --on-primary:#fff;
   --played:var(--green);
-  --tag-local-bg:#BBDEFB; --tag-local-fg:#0D47A1;
-  --tag-new-bg:#FFE082;   --tag-new-fg:#6D4C00;
-  --tag-count-bg:#C8E6C9; --tag-count-fg:#1B5E20;
+  --tag-local-bg:#3f8f5f24; --tag-local-fg:#235c3b;
+  --tag-new-bg:var(--sun);  --tag-new-fg:#3a2f08;
+  --tag-count-bg:var(--chip); --tag-count-fg:#4a554e;
 
   /* Type */
-  --font:"Comic Sans MS", "Comic Sans", "Comic Neue", "Chalkboard SE", cursive;
-  --font-text:"Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;  /* reading copy in sets */
-  --fs-display:clamp(30px, 5vw, 46px);
+  --head:"Instrument Sans", system-ui, sans-serif;
+  --font:"DM Sans", system-ui, sans-serif;
+  --mono:"Monaspace Neon", ui-monospace, "SF Mono", Menlo, monospace;
+  --fs-display:clamp(32px, 5vw, 50px);
   --fs-h1:clamp(22px, 3vw, 28px);
-  --fs-title:21px;
+  --fs-title:20px;
   --fs-body:16px;
-  --fs-small:14.4px;
-  --fs-label:10px;
+  --fs-small:14px;
+  --fs-label:11.5px;
 
   /* Shape and depth */
-  --r-sm:6px; --r:8px; --r-lg:12px; --r-pill:999px;
-  --lift:0 2px 0 var(--press);
-  --lift-2:0 3px 0 var(--press), 0 8px 18px -10px rgba(27,40,56,.35);
+  --r-sm:12px; --r:16px; --r-lg:22px; --r-xl:26px; --r-pill:999px;
+  --lift:0 10px 24px -16px #0007;                                 /* pill */
+  --lift-2:0 30px 60px -30px #0a1a10cc, inset 0 1px 0 #ffffff40;  /* panel */
+  --spring:cubic-bezier(.2,.9,.3,1.4);
 }
 
+/* Dusk: Cozeeclaw's "dusky" panels over an evening meadow */
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0E1A2B;
-    --surface:#17243A;
-    --text:#E6EEF8;
-    --text-2:#C3D0E0;
-    --text-3:#8FA2BA;
-    --border:#2A3B57;
-    --press:#0A1322;
-    --header-bg:linear-gradient(#1C2B45, #15223A);
-    --highlight:#5C5420;
-    --tag-local-bg:#1E3A5F; --tag-local-fg:#BBDEFB;
-    --tag-new-bg:#5A4510;   --tag-new-fg:#FFE082;
-    --tag-count-bg:#1F4224; --tag-count-fg:#C8E6C9;
+    --ink:#eef1ec; --soft:#a0aba2; --paper:#1d211e; --line:#ffffff24;
+    --kraft:#2c322d; --kraft-d:#3a423b; --green-d:#86d6a2;
+    --text-2:#cfd6d0;
+    --glass:linear-gradient(#1d211edb, #1d211ec7);
+    --glass-edge:#ffffff1f;
+    --chip:#ffffff1a;
+    --hook-bg:#86d6a21f;
+    --tag-local-bg:#86d6a226; --tag-local-fg:#b8ecc9;
+    --tag-count-fg:#c8d0ca;
+    --sky-top:#2a2f5c; --sky-mid:#6d5b8f; --sky-low:#e9a58a;
+    --hill:#3f5a48; --lake:#5d6f9e;
+    --grass-1:#2f5a37; --grass-2:#1f4429; --grass-3:#15321d;
+    --snow:#e9dcef; --rock:#5d5f84; --blossom:#c98aa6;
   }
 }
