@@ -1,11 +1,10 @@
 /*
   On-Air Track Notes design tokens, v3
   Referencing the Cozeeclaw workspace UI: frosted cream panels floating over a
-  painted meadow, pill buttons, Instrument Sans headings, DM Sans for the
+  painted meadow, pill buttons, Helvetica headings, DM Sans for the
   interface, Monaspace Neon for reading copy, and one calm green for "done".
-  Fonts are self-hosted from fonts/ under the SIL Open Font License.
+  Light only, like Cozeeclaw. DM Sans and Monaspace are self-hosted from fonts/ under the SIL Open Font License.
 */
-@font-face{font-family:"Instrument Sans";font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url("fonts/InstrumentSans.ttf") format("truetype")}
 @font-face{font-family:"DM Sans";font-weight:100 1000;font-display:swap;src:url("fonts/DMSans.ttf") format("truetype")}
 @font-face{font-family:"Monaspace Neon";font-weight:400;font-display:swap;src:local("Monaspace Neon"),local("MonaspaceNeon-Regular"),url("fonts/MonaspaceNeon-Regular.otf") format("opentype")}
 @font-face{font-family:"Monaspace Neon";font-weight:500;font-display:swap;src:local("MonaspaceNeon-Medium"),url("fonts/MonaspaceNeon-Medium.otf") format("opentype")}
@@ -42,20 +41,20 @@
   --text-2:#3d4a41;
   --text-3:var(--soft);
   --surface:var(--paper);
-  --glass:linear-gradient(#fffdf8d9, #fffdf8c2);  /* frosted panel */
-  --glass-edge:#ffffff66;
-  --glass-blur:blur(26px) saturate(1.35);
-  --chip:#1f2a2212;        /* neutral tag, like the model chip */
-  --hook-bg:#3f8f5f17;     /* opening line, like the Recap block */
+  --glass:linear-gradient(#fffdf8b8, #fffdf89c);  /* frosted panel (Cozeeclaw .chat) */
+  --glass-edge:#ffffff26;
+  --glass-blur:blur(28px) saturate(1.35);
+  --chip:var(--line);       /* neutral capsule, like .sscope */
+  --hook-bg:#3f8f5f14;     /* opening line, like the Recap block */
   --primary:var(--green);
   --on-primary:#fff;
   --played:var(--green);
   --tag-local-bg:#3f8f5f24; --tag-local-fg:#235c3b;
   --tag-new-bg:var(--sun);  --tag-new-fg:#3a2f08;
-  --tag-count-bg:var(--chip); --tag-count-fg:#4a554e;
+  --tag-count-bg:var(--chip); --tag-count-fg:var(--soft);
 
   /* Type */
-  --head:"Instrument Sans", system-ui, sans-serif;
+  --head:Helvetica, "Helvetica Neue", Arial, sans-serif;
   --font:"DM Sans", system-ui, sans-serif;
   --mono:"Monaspace Neon", ui-monospace, "SF Mono", Menlo, monospace;
   --fs-display:clamp(32px, 5vw, 50px);
@@ -68,25 +67,6 @@
   /* Shape and depth */
   --r-sm:12px; --r:16px; --r-lg:22px; --r-xl:26px; --r-pill:999px;
   --lift:0 10px 24px -16px #0007;                                 /* pill */
-  --lift-2:0 30px 60px -30px #0a1a10cc, inset 0 1px 0 #ffffff40;  /* panel */
+  --lift-2:0 30px 60px -30px #0a1a10cc, inset 0 1px 0 #ffffff2e;  /* panel */
   --spring:cubic-bezier(.2,.9,.3,1.4);
-}
-
-/* Dusk: Cozeeclaw's "dusky" panels over an evening meadow */
-@media (prefers-color-scheme: dark){
-  :root{
-    --ink:#eef1ec; --soft:#a0aba2; --paper:#1d211e; --line:#ffffff24;
-    --kraft:#2c322d; --kraft-d:#3a423b; --green-d:#86d6a2;
-    --text-2:#cfd6d0;
-    --glass:linear-gradient(#1d211edb, #1d211ec7);
-    --glass-edge:#ffffff1f;
-    --chip:#ffffff1a;
-    --hook-bg:#86d6a21f;
-    --tag-local-bg:#86d6a226; --tag-local-fg:#b8ecc9;
-    --tag-count-fg:#c8d0ca;
-    --sky-top:#2a2f5c; --sky-mid:#6d5b8f; --sky-low:#e9a58a;
-    --hill:#3f5a48; --lake:#5d6f9e;
-    --grass-1:#2f5a37; --grass-2:#1f4429; --grass-3:#15321d;
-    --snow:#e9dcef; --rock:#5d5f84; --blossom:#c98aa6;
-  }
 }

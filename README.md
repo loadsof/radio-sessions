@@ -18,9 +18,8 @@ shows them all.
 
 ## Fonts
 
-Self-hosted in `fonts/`, each under the SIL Open Font License 1.1 (licence
+Headings use the system's Helvetica. The other two are self-hosted in `fonts/`, each under the SIL Open Font License 1.1 (licence
 files alongside):
 
-- Instrument Sans by Rodrigo Fuenzalida and Jordan Egstad
 - DM Sans by Colophon Foundry
 - Monaspace Neon by GitHub Next
